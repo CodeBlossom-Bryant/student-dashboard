@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1><i class="fas fa-university"></i> Student Dashboard</h1>
+            <p>Course Registration & Global Data</p>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- PART A: Course Registration -->
+            <section id="registration">
+                <h2><i class="fas fa-book"></i> Course Registration</h2>
+                <form id="courseForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="studentName"><i class="fas fa-user"></i> Student Name</label>
+                            <input type="text" id="studentName" placeholder="Enter full name">
+                            <span class="error" id="nameError"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="matricNumber"><i class="fas fa-id-card"></i> Matric Number</label>
+                            <input type="text" id="matricNumber" placeholder="LCU/UG/34013">
+                            <span class="error" id="matricError"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="courseCode"><i class="fas fa-code"></i> Course Code</label>
+                            <input type="text" id="courseCode" placeholder="CSC 101">
+                            <span class="error" id="codeError"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="courseTitle"><i class="fas fa-book-open"></i> Course Title</label>
+                            <input type="text" id="courseTitle" placeholder="Introduction to Programming">
+                            <span class="error" id="titleError"></span>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-plus-circle"></i> Register Course
+                    </button>
+                </form>
+                
+                <!-- Registered Courses Table -->
+                <div class="registered-courses">
+                    <h3><i class="fas fa-list"></i> Registered Courses</h3>
+                    <div class="table-container">
+                        <table id="coursesTable">
+                            <thead>
+                                <tr>
+                                    <th>Student Name</th>
+                                    <th>Matric Number</th>
+                                    <th>Course Code</th>
+                                    <th>Course Title</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="coursesBody">
+                                <!-- Courses will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PART B: Data Dashboard -->
+            <section id="dashboard">
+                <h2><i class="fas fa-globe"></i> Global Data Dashboard</h2>
+                <div class="dashboard-controls">
+                    <div class="api-selector">
+                        <button class="api-btn active" data-api="countries">
+                            <i class="fas fa-flag"></i> Countries
+                        </button>
+                        <button class="api-btn" data-api="weather">
+                            <i class="fas fa-cloud-sun"></i> Weather
+                        </button>
+                    </div>
+                    <button id="refreshBtn" class="btn-refresh">
+                        <i class="fas fa-sync-alt"></i> Refresh Data
+                    </button>
+                </div>
+                
+                <!-- Loading State -->
+                <div id="loading" class="loading">
+                    <div class="spinner"></div>
+                    <p>Loading data...</p>
+                </div>
+                
+                <!-- Error State -->
+                <div id="error" class="error-state hidden">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <p id="errorMessage">Failed to load data</p>
+                </div>
+                
+                <!-- Data Display -->
+                <div id="dataDisplay" class="data-container">
+                    <!-- Data will be loaded here -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <p>Created with <i class="fas fa-heart"></i> on GitHub Mobile</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
